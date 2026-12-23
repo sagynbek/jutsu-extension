@@ -101,6 +101,7 @@ async function bundleJS(/** @type {JSEntry} */entry, { debug, watch }) {
 
       }),
       rollupPluginReplace({
+        preventAssignment: true,
         "__DEBUG__": debug ? "true" : "false",
         "__PORT__": watch ? String(PORT) : "-1",
         "__WATCH__": watch ? "true" : "false",

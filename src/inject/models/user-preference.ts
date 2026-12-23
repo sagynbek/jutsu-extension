@@ -51,7 +51,7 @@ export class UserPreference {
   }
 
   async set<P>(preference: string, value: P) {
-    return new Promise((resolve, reject) => {
+    return new Promise<P>((resolve, reject) => {
       chrome.storage.sync.set({ [preference]: value }, () => {
         chrome.runtime.lastError
           ? reject(Error(chrome.runtime.lastError.message))
